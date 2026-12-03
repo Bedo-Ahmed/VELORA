@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA - تجربة طعام استثنائية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="logo-icon">V</span>
+                <span class="logo-text">VELORA</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#hero">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">خدماتنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">المنيو</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">الحجز</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">تواصل</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <div class="hero-badge">
+                        <span class="badge-text">مطعم فاخر</span>
+                        <span class="badge-divider"></span>
+                        <span class="badge-text">تجربة لا تُنسى</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-line">VELORA</span>
+                        <span class="title-line">أين يلتقي الذوق بالفن</span>
+                    </h1>
+                    <p class="hero-subtitle">نقدم لكم تجربة طعام استثنائية تجمع بين النكهات العالمية والأجواء الكلاسيكية الراقية في قلب المدينة</p>
+                    <div class="hero-actions">
+                        <a href="booking.html" class="btn btn-primary btn-lg">
+                            <span>احجز طاولتك الآن</span>
+                            <i class="bi bi-arrow-left ms-2"></i>
+                        </a>
+                        <a href="#menu" class="btn btn-outline-light btn-lg">
+                            <span>استعرض المنيو</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="30">0</span>
+                            <span class="stat-label">طاولة فاخرة</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="6">0</span>
+                            <span class="stat-label">مواعيد يومية</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="50">0</span>
+                            <span class="stat-label">طبق مميز</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <i class="bi bi-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">خدماتنا</span>
+                <h2 class="section-title">تجربة متكاملة</h2>
+                <p class="section-subtitle">نحرص على تقديم خدمات استثنائية تكمل تجربتكم المميزة</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-egg-fried"></i>
+                        </div>
+                        <h3 class="service-title">طعام فاخر</h3>
+                        <p class="service-desc">أطباق مُحضرة بعناية من مكونات طازجة مختارة بأعلى معايير الجودة</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-wine"></i>
+                        </div>
+                        <h3 class="service-title">مشروبات مميزة</h3>
+                        <p class="service-desc">قائمة مشروبات متنوعة تشمل القهوة المختصة والمشروبات المنعشة</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+                        <h3 class="service-title">حجز مرن</h3>
+                        <p class="service-desc">نظام حجز ذكي يتيح لك اختيار الوقت والطاولة المناسبة بسهولة</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <h3 class="service-title">أجواء راقية</h3>
+                        <p class="service-desc">تصميم داخلي كلاسيكي فاخر يخلق تجربة طعام لا تُنسى</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Preview Section -->
+    <section class="menu-preview-section" id="menu">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">قائمة الطعام</span>
+                <h2 class="section-title">منيو VELORA</h2>
+                <p class="section-subtitle">تشكيلة مختارة من أشهى الأطباق العالمية</p>
+            </div>
+            <div class="menu-tabs" role="tablist">
+                <button class="menu-tab active" data-tab="appetizers" role="tab">المقبلات</button>
+                <button class="menu-tab" data-tab="mains" role="tab">الأطباق الرئيسية</button>
+                <button class="menu-tab" data-tab="pasta" role="tab">الباستا</button>
+                <button class="menu-tab" data-tab="desserts" role="tab">الحلويات</button>
+                <button class="menu-tab" data-tab="drinks" role="tab">المشروبات</button>
+            </div>
+            <div class="menu-content">
+                <!-- Appetizers -->
+                <div class="menu-panel active" id="appetizers" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&h=300&fit=crop" alt="Dynamite Shrimp">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Dynamite Shrimp</h4>
+                                    <p>جمبري مقلي بصلصة حارة كريمية</p>
+                                    <span class="menu-item-price">180 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKmwqwnp6em_MxK2byrnMN46kV8BRCxisl7MehCFuMjg&s=10" alt="Mozzarella Sticks">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Mozzarella Sticks</h4>
+                                    <p>أصابع موتزاريلا مقرمشة مع صلصة مارينارا</p>
+                                    <span class="menu-item-price">150 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=400&h=300&fit=crop" alt="Truffle Fries">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Truffle Fries</h4>
+                                    <p>بطاطس مقلية بزيت الكمأة وجبن بارميزان</p>
+                                    <span class="menu-item-price">140 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1608039755401-742074f0548d?w=400&h=300&fit=crop" alt="Chicken Wings">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Chicken Wings</h4>
+                                    <p>أجنحة دجاج متبلة بصلصة باربيكيو مدخنة</p>
+                                    <span class="menu-item-price">160 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeTMovuaLH9ERntXC8bMyEl27M9jDsV7OX9P3eb87Dng&s=10" alt="Garlic Bread">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Garlic Bread</h4>
+                                    <p>خبز طازج بالثوم والأعشاب والزبدة</p>
+                                    <span class="menu-item-price">100 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Course -->
+                <div class="menu-panel" id="mains" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&h=300&fit=crop" alt="Grilled Ribeye Steak">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Grilled Ribeye Steak</h4>
+                                    <p>ستيك ريب آي مشوي بدرجة النضج المثالية</p>
+                                    <span class="menu-item-price">480 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1603360946369-a79b882bb57b?w=400&h=300&fit=crop" alt="Chicken Mushroom">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Chicken Mushroom</h4>
+                                    <p>صدر دجاج بكريمة الفطر والطماطم المجففة</p>
+                                    <span class="menu-item-price">320 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=400&h=300&fit=crop" alt="Beef Fillet">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Beef Fillet</h4>
+                                    <p>فيليه بقري طري مع صلصة الفلفل الأخضر</p>
+                                    <span class="menu-item-price">520 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop" alt="Grilled Salmon">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Grilled Salmon</h4>
+                                    <p>سلمون مشوي بجلسة الليمون والأعشاب</p>
+                                    <span class="menu-item-price">420 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop" alt="Chicken Alfredo">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Chicken Alfredo</h4>
+                                    <p>دجاج مشوي بصلصة ألفريدو الكريمية</p>
+                                    <span class="menu-item-price">340 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasta -->
+                <div class="menu-panel" id="pasta" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=300&fit=crop" alt="Fettuccine Alfredo">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Fettuccine Alfredo</h4>
+                                    <p>فيتوتشيني بصلصة ألفريدو الكريمية الكلاسيكية</p>
+                                    <span class="menu-item-price">280 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&h=300&fit=crop" alt="Penne Arrabbiata">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Penne Arrabbiata</h4>
+                                    <p>بيني بصلصة طماطم حارة وفلفل أحمر</p>
+                                    <span class="menu-item-price">260 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&h=300&fit=crop" alt="Shrimp Pasta">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Shrimp Pasta</h4>
+                                    <p>لينجويني بجمبري طازج وثوم وزيت زيتون</p>
+                                    <span class="menu-item-price">340 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1585109649139-366815a0d713?w=400&h=300&fit=crop" alt="Truffle Pasta">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Truffle Pasta</h4>
+                                    <p>تاجلياتيلي بصلصة الكمأة الفاخرة</p>
+                                    <span class="menu-item-price">380 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-panel" id="desserts" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=300&fit=crop" alt="Molten Chocolate Cake">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Molten Chocolate Cake</h4>
+                                    <p>كيك شوكولاتة سائل بقلب دافئ مع آيس كريم فانيليا</p>
+                                    <span class="menu-item-price">180 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop" alt="Tiramisu">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Tiramisu</h4>
+                                    <p>تيراميسو إيطالي أصيل بقهوة إسبريسو وماسكاربوني</p>
+                                    <span class="menu-item-price">160 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="menu-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&h=300&fit=crop" alt="New York Cheesecake">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>New York Cheesecake</h4>
+                                    <p>تشيز كيك نيويورك الكريمي مع صلصة التوت</p>
+                                    <span class="menu-item-price">170 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drinks -->
+                <div class="menu-panel" id="drinks" role="tabpanel">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="menu-item drink-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=300&fit=crop" alt="Espresso">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Espresso</h4>
+                                    <span class="menu-item-price">60 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="menu-item drink-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400&h=300&fit=crop" alt="Doppio Espresso">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Doppio Espresso</h4>
+                                    <span class="menu-item-price">90 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="menu-item drink-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=400&h=300&fit=crop" alt="Cappuccino">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Cappuccino</h4>
+                                    <span class="menu-item-price">80 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="menu-item drink-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&h=300&fit=crop" alt="Caffè Latte">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Caffè Latte</h4>
+                                    <span class="menu-item-price">85 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="menu-item drink-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ef0e?w=400&h=300&fit=crop" alt="Caffè Macchiato">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Caffè Macchiato</h4>
+                                    <span class="menu-item-price">75 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="menu-item drink-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&h=300&fit=crop" alt="Caffè Shakerato">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Caffè Shakerato</h4>
+                                    <span class="menu-item-price">95 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="menu-item drink-item">
+                                <div class="menu-item-image">
+                                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=400&h=300&fit=crop" alt="Affogato">
+                                </div>
+                                <div class="menu-item-info">
+                                    <h4>Affogato</h4>
+                                    <span class="menu-item-price">110 ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="booking.html" class="btn btn-primary btn-lg">
+                    <span>احجز الآن واستمتع</span>
+                    <i class="bi bi-arrow-left ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="section-header text-lg-start">
+                        <span class="section-tag">تواصل معنا</span>
+                        <h2 class="section-title">نحب أن نسمع منكم</h2>
+                        <p class="section-subtitle">فريقنا جاهز للرد على استفساراتكم واستقبال حجوزاتكم في أي وقت</p>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h5>عنواننا</h5>
+                                <p>شارع التحرير، وسط البلد، القاهرة، مصر</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h5>ساعات العمل</h5>
+                                <p>يومياً من 1:00 ظهراً حتى 10:00 مساءً</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h5>الهاتف</h5>
+                                <p>+20 2 1234 5678</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="social-links">
+                        <a href="https://wa.me/201234567890" target="_blank" class="social-card whatsapp" aria-label="واتساب">
+                            <div class="social-icon">
+                                <i class="bi bi-whatsapp"></i>
+                            </div>
+                            <div class="social-content">
+                                <h4>واتساب</h4>
+                                <p>تواصل مباشر للحجز والاستفسارات</p>
+                            </div>
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                        <a href="https://instagram.com/velora_eg" target="_blank" class="social-card instagram" aria-label="انستجرام">
+                            <div class="social-icon">
+                                <i class="bi bi-instagram"></i>
+                            </div>
+                            <div class="social-content">
+                                <h4>انستجرام</h4>
+                                <p>تابعوا أحدث عروضنا وأطباقنا</p>
+                            </div>
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                        <a href="https://facebook.com/velora.eg" target="_blank" class="social-card facebook" aria-label="فيسبوك">
+                            <div class="social-icon">
+                                <i class="bi bi-facebook"></i>
+                            </div>
+                            <div class="social-content">
+                                <h4>فيسبوك</h4>
+                                <p>صفحتنا الرسمية للأخبار والفعاليات</p>
+                            </div>
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <span class="logo-icon">V</span>
+                        <span class="logo-text">VELORA</span>
+                        <p>تجربة طعام استثنائية تجمع بين النكهات العالمية والأجواء الكلاسيكية الراقية</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-links">
+                        <h5>روابط سريعة</h5>
+                        <ul>
+                            <li><a href="#hero">الرئيسية</a></li>
+                            <li><a href="#services">خدماتنا</a></li>
+                            <li><a href="#menu">المنيو</a></li>
+                            <li><a href="booking.html">الحجز</a></li>
+                            <li><a href="#contact">تواصل</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-contact">
+                        <h5>معلومات التواصل</h5>
+                        <p><i class="bi bi-geo-alt me-2"></i>شارع التحرير، وسط البلد، القاهرة</p>
+                        <p><i class="bi bi-telephone me-2"></i>+20 2 1234 5678</p>
+                        <p><i class="bi bi-envelope me-2"></i>info@velora.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VELORA. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

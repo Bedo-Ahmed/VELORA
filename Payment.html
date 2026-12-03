@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA - إتمام الدفع</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="logo-icon">V</span>
+                <span class="logo-text">VELORA</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#hero">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#services">خدماتنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#menu">المنيو</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">الحجز</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">تواصل</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Payment Progress -->
+    <div class="booking-progress">
+        <div class="container">
+            <div class="progress-steps">
+                <div class="progress-step completed" data-step="1">
+                    <div class="step-circle"><i class="bi bi-check"></i></div>
+                    <span class="step-label">البيانات الشخصية</span>
+                </div>
+                <div class="progress-line completed"></div>
+                <div class="progress-step completed" data-step="2">
+                    <div class="step-circle"><i class="bi bi-check"></i></div>
+                    <span class="step-label">اختيار الطلب</span>
+                </div>
+                <div class="progress-line completed"></div>
+                <div class="progress-step completed" data-step="3">
+                    <div class="step-circle"><i class="bi bi-check"></i></div>
+                    <span class="step-label">الطاولة والوقت</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step active" data-step="4">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">الدفع</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Section -->
+    <section class="payment-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="payment-header text-center mb-5">
+                        <h2>إتمام الدفع</h2>
+                        <p class="text-muted">رقم الحجز: <strong id="bookingRefDisplay"></strong></p>
+                    </div>
+
+                    <!-- Booking Summary -->
+                    <div class="booking-summary-card mb-4">
+                        <div class="summary-header">
+                            <h5>ملخص الحجز</h5>
+                        </div>
+                        <div class="summary-body" id="paymentSummary"></div>
+                        <div class="summary-footer">
+                            <div class="total-row">
+                                <span>الإجمالي</span>
+                                <strong id="paymentTotal">0 ج.م</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="payment-methods-selector">
+                        <h5 class="mb-4">اختر طريقة الدفع</h5>
+
+                        <!-- Paymob (Visa/Mastercard) -->
+                        <div class="payment-option-card" id="paymobOption">
+                            <div class="payment-option-header">
+                                <div class="payment-option-icon visa">
+                                    <i class="bi bi-credit-card"></i>
+                                </div>
+                                <div class="payment-option-info">
+                                    <h5>بطاقة فيزا / ماستركارد</h5>
+                                    <p class="text-muted mb-0">الدفع الآمن عبر بوابة Paymob</p>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="paymobRadio" value="paymob" checked>
+                                    <label class="form-check-label" for="paymobRadio"></label>
+                                </div>
+                            </div>
+                            <div class="payment-option-details" id="paymobDetails">
+                                <div class="demo-notice">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    <span>وضع تجريبي (Demo) - سيتم التوجيه لصفحة Paymob التجريبية</span>
+                                </div>
+                                <div class="card-form">
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label class="form-label">رقم البطاقة</label>
+                                            <input type="text" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19" id="cardNumber">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">تاريخ الانتهاء</label>
+                                            <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" id="cardExpiry">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">CVV</label>
+                                            <input type="text" class="form-control" placeholder="123" maxlength="3" id="cardCvv">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">اسم حامل البطاقة</label>
+                                            <input type="text" class="form-control" placeholder="الاسم كما يظهر على البطاقة" id="cardName">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="paymob-link mt-3">
+                                    <a href="https://accept.paymob.com/" target="_blank" class="btn btn-outline-gold">
+                                        <i class="bi bi-box-arrow-up-right me-2"></i>
+                                        زيارة بوابة Paymob الرسمية
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- InstaPay -->
+                        <div class="payment-option-card" id="instapayOption">
+                            <div class="payment-option-header">
+                                <div class="payment-option-icon instapay">
+                                    <i class="bi bi-phone"></i>
+                                </div>
+                                <div class="payment-option-info">
+                                    <h5>إنستاباي (InstaPay)</h5>
+                                    <p class="text-muted mb-0">تحويل بنكي فوري وآمن</p>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="instapayRadio" value="instapay">
+                                    <label class="form-check-label" for="instapayRadio"></label>
+                                </div>
+                            </div>
+                            <div class="payment-option-details" id="instapayDetails" style="display: none;">
+                                <div class="demo-notice">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    <span>وضع تجريبي (Demo) - محاكاة عملية تحويل إنستاباي</span>
+                                </div>
+                                <div class="instapay-info">
+                                    <div class="instapay-step">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h6>افتح تطبيق إنستاباي على هاتفك</h6>
+                                            <p class="text-muted small">تأكد من تفعيل الخدمة على حسابك البنكي</p>
+                                        </div>
+                                    </div>
+                                    <div class="instapay-step">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h6>اختر "تحويل باستخدام رقم الهاتف"</h6>
+                                            <p class="text-muted small">أدخل رقم هاتف المطعم: <strong>01012345678</strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="instapay-step">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h6>أدخل المبلغ ورقم الحجز</h6>
+                                            <p class="text-muted small">المبلغ: <strong id="instapayAmount">0 ج.م</strong> | رقم الحجز: <strong id="instapayRef"></strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="instapay-step">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h6>أكد العملية برقمك السري</h6>
+                                            <p class="text-muted small">ستصلك رسالة تأكيد فورية</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="instapay-link mt-3">
+                                    <a href="https://instapay.com.eg/" target="_blank" class="btn btn-outline-gold">
+                                        <i class="bi bi-box-arrow-up-right me-2"></i>
+                                        زيارة موقع إنستاباي الرسمي
+                                    </a>
+                                </div>
+                                <div class="instapay-demo mt-3">
+                                    <button class="btn btn-gold w-100" id="simulateInstapay">
+                                        <i class="bi bi-play-circle me-2"></i>
+                                        محاكاة إتمام الدفع (تجريبي)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pay Button -->
+                    <div class="pay-action mt-4">
+                        <button class="btn btn-gold btn-lg w-100" id="payButton" disabled>
+                            <span id="payButtonText">أكمل الدفع</span>
+                            <span class="spinner-border spinner-border-sm ms-2 d-none" id="paySpinner" role="status"></span>
+                        </button>
+                    </div>
+
+                    <!-- Security Notice -->
+                    <div class="security-notice text-center mt-4">
+                        <i class="bi bi-shield-lock-fill me-2"></i>
+                        <span>الدفع آمن ومشفّر - لا نحتفظ ببيانات بطاقتك</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="paymentSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <div class="success-icon mb-4">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h3>تم الدفع بنجاح!</h3>
+                    <p class="text-muted mb-4">حجزك مؤكد الآن، سيتم توجيهك لصفحة تأكيد الحجز</p>
+                    <div class="booking-ref mb-4">
+                        <span class="text-muted">رقم الحجز: </span>
+                        <strong id="finalBookingRef"></strong>
+                    </div>
+                    <div class="booking-ref mb-4">
+                        <span class="text-muted">رقم المعاملة: </span>
+                        <strong id="transactionRef"></strong>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg" id="goToConfirmation">
+                        <span>عرض تأكيد الحجز</span>
+                        <i class="bi bi-arrow-left ms-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <span class="logo-icon">V</span>
+                        <span class="logo-text">VELORA</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-links">
+                        <h5>روابط سريعة</h5>
+                        <ul>
+                            <li><a href="index.html#hero">الرئيسية</a></li>
+                            <li><a href="index.html#services">خدماتنا</a></li>
+                            <li><a href="index.html#menu">المنيو</a></li>
+                            <li><a href="booking.html">الحجز</a></li>
+                            <li><a href="index.html#contact">تواصل</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-contact">
+                        <h5>معلومات التواصل</h5>
+                        <p><i class="bi bi-geo-alt me-2"></i>شارع التحرير، وسط البلد، القاهرة</p>
+                        <p><i class="bi bi-telephone me-2"></i>+20 2 1234 5678</p>
+                        <p><i class="bi bi-envelope me-2"></i>info@velora.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VELORA. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/payment.js"></script>
+     <script src="js/main.js"></script>
+</body>
+</html>

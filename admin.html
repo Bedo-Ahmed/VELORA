@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA - لوحة تحكم الإدارة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Admin Sidebar -->
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="admin-logo">
+                    <span class="logo-icon">V</span>
+                    <span class="logo-text">VELORA</span>
+                </div>
+                <span class="admin-badge">لوحة التحكم</span>
+            </div>
+            <nav class="admin-nav">
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-section="dashboard">
+                            <i class="bi bi-speedometer2"></i>
+                            <span>نظرة عامة</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="bookings">
+                            <i class="bi bi-calendar-check"></i>
+                            <span>إدارة الحجوزات</span>
+                            <span class="badge bg-gold ms-auto" id="bookingsCount">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="tables">
+                            <i class="bi bi-table"></i>
+                            <span>حالة الطاولات</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="stats">
+                            <i class="bi bi-graph-up"></i>
+                            <span>الإحصائيات</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="settings">
+                            <i class="bi bi-gear"></i>
+                            <span>الإعدادات</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn btn-outline-light w-100">
+                    <i class="bi bi-house me-2"></i>
+                    العودة للموقع
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main" id="adminMain">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="topbar-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="form-control" placeholder="بحث في الحجوزات..." id="searchBookings">
+                </div>
+                <div class="topbar-user">
+                    <div class="user-info">
+                        <span class="user-role">المدير</span>
+                        <strong>VELORA Admin</strong>
+                    </div>
+                    <div class="user-avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section class="admin-section active" id="section-dashboard">
+                <div class="section-header">
+                    <h2>نظرة عامة</h2>
+                    <p class="text-muted">ملخص سريع لحالة المطعم اليوم</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon today">
+                                <i class="bi bi-calendar-day"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="todayBookings">0</h3>
+                                <p>حجوزات اليوم</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon month">
+                                <i class="bi bi-calendar-month"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="monthBookings">0</h3>
+                                <p>حجوزات الشهر</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon tables">
+                                <i class="bi bi-table"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="occupiedTables">0</h3>
+                                <p>طاولات محجوزة الآن</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon revenue">
+                                <i class="bi bi-currency-pound"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="todayRevenue">0 ج.م</h3>
+                                <p>إيرادات اليوم</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Bookings Timeline -->
+                <div class="admin-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5>حجوزات اليوم</h5>
+                        <div class="date-nav">
+                            <button class="btn btn-sm btn-outline-secondary" id="prevDay"><i class="bi bi-chevron-right"></i></button>
+                            <span id="currentDate" class="mx-3 fw-medium"></span>
+                            <button class="btn btn-sm btn-outline-secondary" id="nextDay"><i class="bi bi-chevron-left"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="timeline" id="todayTimeline">
+                            <!-- Timeline items will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings Management Section -->
+            <section class="admin-section" id="section-bookings" style="display: none;">
+                <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div>
+                        <h2>إدارة الحجوزات</h2>
+                        <p class="text-muted mb-0">عرض وتعديل وإلغاء جميع الحجوزات</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <select class="form-select form-select-sm" id="filterStatus" style="width: auto;">
+                            <option value="all">جميع الحالات</option>
+                            <option value="pending">قيد التأكيد</option>
+                            <option value="confirmed">مؤكد</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                        <select class="form-select form-select-sm" id="filterDate" style="width: auto;">
+                            <option value="all">جميع التواريخ</option>
+                            <option value="today">اليوم</option>
+                            <option value="week">هذا الأسبوع</option>
+                            <option value="month">هذا الشهر</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="bookingsTable">
+                                <thead>
+                                    <tr>
+                                        <th># الحجز</th>
+                                        <th>العميل</th>
+                                        <th>الهاتف</th>
+                                        <th>الطاولة</th>
+                                        <th>التاريخ والوقت</th>
+                                        <th>الأشخاص</th>
+                                        <th>الإجمالي</th>
+                                        <th>الحالة</th>
+                                        <th>الدفع</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingsTableBody">
+                                    <!-- Rows will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-3" aria-label="Bookings pagination">
+                    <ul class="pagination justify-content-center" id="bookingsPagination">
+                        <!-- Pagination will be inserted here -->
+                    </ul>
+                </nav>
+            </section>
+
+            <!-- Tables Status Section -->
+            <section class="admin-section" id="section-tables" style="display: none;">
+                <div class="section-header">
+                    <h2>حالة الطاولات</h2>
+                    <p class="text-muted">مراقبة حالة جميع الطاولات (30 طاولة) في الوقت الفعلي</p>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <div class="table-legend">
+                            <div class="legend-item">
+                                <span class="legend-color available"></span>
+                                <span>متاحة</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color occupied"></span>
+                                <span>محجوزة</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color reserved"></span>
+                                <span>محجوزة لوقت لاحق</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">تصفية حسب الوقت</label>
+                        <select class="form-select" id="tableTimeFilter">
+                            <option value="now">الآن</option>
+                            <option value="13:00">1:00 م</option>
+                            <option value="14:30">2:30 م</option>
+                            <option value="16:00">4:00 م</option>
+                            <option value="17:30">5:30 م</option>
+                            <option value="19:00">7:00 م</option>
+                            <option value="20:30">8:30 م</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">التاريخ</label>
+                        <input type="date" class="form-control" id="tableDateFilter">
+                    </div>
+                </div>
+
+                <div class="admin-card">
+                    <div class="card-body">
+                        <div class="tables-grid-admin" id="tablesGridAdmin">
+                            <!-- Table cards will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="admin-section" id="section-stats" style="display: none;">
+                <div class="section-header">
+                    <h2>الإحصائيات والتقارير</h2>
+                    <p class="text-muted">تحليل أداء المطعم والحجوزات</p>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h5>الحجوزات حسب اليوم (آخر 30 يوم)</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="bookingsChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h5>الحجوزات حسب الساعة</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="hoursChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h5>الأطباق الأكثر طلباً</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="popularItemsChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h5>طرق الدفع</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="paymentMethodsChart" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Summary -->
+                <div class="admin-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5>ملخص الشهر الحالي</h5>
+                        <select class="form-select form-select-sm" id="statsMonth" style="width: auto;">
+                            <option value="current">الشهر الحالي</option>
+                            <option value="prev">الشهر الماضي</option>
+                        </select>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center" id="monthlySummary">
+                            <!-- Summary stats will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="admin-section" id="section-settings" style="display: none;">
+                <div class="section-header">
+                    <h2>الإعدادات</h2>
+                    <p class="text-muted">إدارة إعدادات المطعم والنظام</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h5>إعدادات المطعم</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="restaurantSettingsForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">اسم المطعم</label>
+                                        <input type="text" class="form-control" value="VELORA" id="settingName">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">عدد الطاولات</label>
+                                        <input type="number" class="form-control" value="30" id="settingTables" min="1" max="100">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">ساعة الافتتاح</label>
+                                        <input type="time" class="form-control" value="13:00" id="settingOpenTime">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">ساعة الإغلاق</label>
+                                        <input type="time" class="form-control" value="22:00" id="settingCloseTime">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">مدة الحجز (بالدقائق)</label>
+                                        <input type="number" class="form-control" value="90" id="settingDuration" min="30" max="180">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">الحد الأقصى للأشخاص لكل طاولة</label>
+                                        <input type="number" class="form-control" value="8" id="settingMaxGuests" min="1" max="20">
+                                    </div>
+                                    <button type="submit" class="btn btn-gold">حفظ الإعدادات</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="admin-card">
+                            <div class="card-header">
+                                <h5>إدارة البيانات</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-primary" id="exportData">
+                                        <i class="bi bi-download me-2"></i>
+                                        تصدير جميع الحجوزات (JSON)
+                                    </button>
+                                    <button class="btn btn-outline-secondary" id="importData">
+                                        <i class="bi bi-upload me-2"></i>
+                                        استيراد حجوزات
+                                    </button>
+                                    <input type="file" id="importFile" accept=".json" style="display: none;">
+                                    <button class="btn btn-outline-danger" id="clearAllData">
+                                        <i class="bi bi-trash me-2"></i>
+                                        مسح جميع البيانات
+                                    </button>
+                                </div>
+                                <hr>
+                                <h6 class="mt-3">معلومات التخزين</h6>
+                                <div id="storageInfo"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Booking Detail Modal -->
+    <div class="modal fade" id="bookingDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تفاصيل الحجز <span id="modalBookingRef" class="text-gold"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="bookingDetailBody">
+                    <!-- Details will be inserted here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    <button type="button" class="btn btn-danger" id="cancelBookingBtn">
+                        <i class="bi bi-x-circle me-2"></i>
+                        إلغاء الحجز
+                    </button>
+                    <button type="button" class="btn btn-success" id="confirmBookingBtn">
+                        <i class="bi bi-check-circle me-2"></i>
+                        تأكيد الحجز
+                    </button>
+                    <button type="button" class="btn btn-primary" id="completeBookingBtn">
+                        <i class="bi bi-check2-all me-2"></i>
+                        علامة كمكتمل
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmActionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmModalTitle">تأكيد الإجراء</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="confirmModalBody">
+                    <!-- Message will be inserted here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-danger" id="confirmActionBtn">تأكيد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
